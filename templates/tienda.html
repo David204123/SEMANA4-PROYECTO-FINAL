@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block title %}Tienda{% endblock %}
+
+{% block content %}
+<h1>Tienda</h1>
+
+<div class="alert alert-success mt-3">
+    <strong>Saldo disponible:</strong> ${{ current_user.saldo }}
+</div>
+
+<p class="small">Productos disponibles para compra</p>
+
+<table>
+    <thead>
+        <tr>
+            <th>Producto</th>
+            <th>Cantidad disponible</th>
+            <th>Precio</th>
+            <th>Acción</th>
+        </tr>
+    </thead>
+
+    <tbody>
+    {% for producto in productos %}
+    <tr>
+        <td>{{ producto.nombre }}</td>
+        <td>{{ producto.cantidad }}</td>
+        <td>${{ producto.precio }}</td>
+        <td>
+            {% if producto.cantidad > 0 %}
+            <form action="/comprar/{{ producto.id }}" method="POST">
+                <input type="number" name="cantidad" min="1" max="{{ producto.cantidad }}" required>
+                <button class="btn btn-primary" type="submit">Comprar</button>
+            </form>
+            {% else %}
+            <span class="badge bg-danger">Agotado</span>
+            {% endif %}
+        </td>
+    </tr>
+    {% endfor %}
+</tbody>
+</table>
+{% endblock %}
